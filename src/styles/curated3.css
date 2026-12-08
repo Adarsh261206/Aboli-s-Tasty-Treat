@@ -1,0 +1,340 @@
+/* ============================================================
+   Curated homepage — the studio play table
+   ============================================================ */
+
+.studio-play {
+  position: relative;
+  padding-block: clamp(80px, 10vw, 150px);
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.studio-play::before {
+  content: 'play';
+  position: absolute;
+  left: -1%;
+  bottom: -2.2vw;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24vw;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(62, 44, 37, 0.05);
+  pointer-events: none;
+}
+
+.studio-play__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(34px, 5vw, 80px);
+}
+
+.studio-play__copy {
+  max-width: 580px;
+}
+
+.studio-play__title {
+  margin: 15px 0 20px;
+  font-size: clamp(38px, 4.8vw, 72px);
+  line-height: 1;
+}
+
+.studio-play__copy > p {
+  max-width: 440px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.studio-play__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 22px;
+  margin: 26px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-play__list span {
+  position: relative;
+  padding-left: 14px;
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--cocoa-2);
+}
+
+.studio-play__list span::before {
+  content: '✳';
+  position: absolute;
+  left: 0;
+  font-size: 8px;
+  color: var(--blush-deep);
+}
+
+.studio-play__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.studio-play__bench {
+  position: relative;
+  min-height: 590px;
+}
+
+.studio-play__paper {
+  position: absolute;
+  inset: 9% 0 2% 9%;
+  border-radius: 50% 50% 2px 2px / 28% 28% 2px 2px;
+  background: var(--blush-soft);
+}
+
+.studio-play__card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 456px);
+  margin-inline: auto;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: var(--cream-2);
+  box-shadow: 0 30px 70px -48px rgba(62, 44, 37, 0.5);
+  transform: rotate(0.7deg);
+}
+
+.studio-play__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 7px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.studio-play__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.studio-play__live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8c9e7e;
+  box-shadow: 0 0 0 3px rgba(140, 158, 126, 0.16);
+  animation: pulse 2.4s infinite;
+}
+
+.studio-play__cake {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 340px;
+  margin: 10px 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.studio-play__cake .cake-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.studio-play__cake .cake-preview svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+.studio-play__cake .cake-preview__chips {
+  display: none;
+}
+
+.studio-play__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-play__control > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.studio-play__swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.studio-play__swatch {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  box-shadow: inset 0 0 0 2px var(--cream-2);
+}
+
+.studio-play__swatch:hover {
+  transform: scale(1.06);
+}
+
+.studio-play__swatch.is-active {
+  border-color: var(--cocoa);
+}
+
+.studio-play__tiers {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border: 1px solid var(--line-2);
+}
+
+.studio-play__tiers button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 100%;
+  color: var(--cocoa);
+}
+
+.studio-play__tiers button[disabled] {
+  opacity: 0.3;
+}
+
+.studio-play__tiers strong {
+  width: 26px;
+  font-size: 11px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.studio-play__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-play__meta span {
+  font-size: 7.5px;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.studio-play__meta strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.studio-play__note {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  z-index: 3;
+  font-family: var(--hand);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--terracotta);
+  transform: rotate(-4deg);
+}
+
+.studio-play__stamp {
+  position: absolute;
+  top: -24px;
+  right: -10px;
+  z-index: 3;
+  width: 100px;
+  height: 100px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+@media (max-width: 980px) {
+  .studio-play__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .studio-play__copy {
+    max-width: 680px;
+  }
+  .studio-play__bench {
+    width: min(100%, 560px);
+    min-height: 0;
+    margin-inline: auto;
+    padding: 20px 0 30px;
+  }
+  .studio-play__card {
+    transform: none;
+  }
+  .studio-play__stamp {
+    top: 0;
+    right: 0;
+  }
+  .studio-play__note {
+    bottom: 0;
+    left: 4px;
+  }
+}
+
+@media (max-width: 620px) {
+  .studio-play__list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .studio-play__cake {
+    height: 280px;
+  }
+  .studio-play__bench {
+    padding-top: 28px;
+  }
+  .studio-play__stamp {
+    width: 82px;
+    height: 82px;
+    top: 2px;
+    right: -2px;
+  }
+  .studio-play__note {
+    display: none;
+  }
+  .studio-play__cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .studio-play::before {
+    font-size: 40vw;
+  }
+}

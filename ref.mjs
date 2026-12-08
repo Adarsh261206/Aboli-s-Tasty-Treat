@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('https://oishi.automoratechsolutions.com/', { waitUntil: 'networkidle', timeout: 60000 }).catch(e=>console.log('nav err', e.message));
+await p.waitForTimeout(4000);
+await p.screenshot({ path: '/tmp/oishi-hero.jpg', type: 'jpeg', quality: 78 });
+console.log('title:', await p.title());
+console.log('h1:', await p.locator('h1').first().innerText().catch(()=>'none'));
+console.log('body text head:', (await p.locator('body').innerText()).slice(0,1200));
+console.log('sections:', await p.locator('section').count());
+const media = await p.evaluate(()=>[...document.querySelectorAll('video, canvas')].map(el=>({tag:el.tagName, src:el.getAttribute('src'), w:el.clientWidth,h:el.clientHeight})));
+console.log('media:', media);
+await b.close();
